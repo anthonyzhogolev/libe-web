@@ -1,17 +1,55 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useRouter } from "@/i18n/navigation";
+import { extractApiErrorMessage } from "@/lib/api/error";
+import type { RegisterDto } from "@/lib/api/types";
 
 export function RegisterForm() {
   const t = useTranslations("auth.register");
+  const tErrors = useTranslations("auth.errors");
+  const router = useRouter();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>): void {
+  async function handleSubmit(
+    event: FormEvent<HTMLFormElement>,
+  ): Promise<void> {
     event.preventDefault();
-    // TODO: вызов POST /auth/register
+    setError(null);
+    setPending(true);
+
+    const formData = new FormData(event.currentTarget);
+    const body: RegisterDto = {
+      name: String(formData.get("name")),
+      email: String(formData.get("email")),
+      password: String(formData.get("password")),
+    };
+
+    try {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+
+      if (!response.ok) {
+        const data: unknown = await response.json().catch(() => null);
+        setError(extractApiErrorMessage(data) ?? tErrors("generic"));
+        return;
+      }
+
+      router.push("/");
+      router.refresh();
+    } catch {
+      setError(tErrors("generic"));
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -26,6 +64,7 @@ export function RegisterForm() {
           type="text"
           autoComplete="name"
           required
+          maxLength={100}
           placeholder={t("namePlaceholder")}
         />
       </div>
@@ -39,6 +78,7 @@ export function RegisterForm() {
           type="email"
           autoComplete="email"
           required
+          maxLength={255}
           placeholder="you@example.com"
         />
       </div>
@@ -52,10 +92,13 @@ export function RegisterForm() {
           type="password"
           autoComplete="new-password"
           required
+          minLength={8}
+          maxLength={72}
         />
       </div>
-      <Button type="submit" className="w-full">
-        {t("submit")}
+      {error && <p className="text-sm text-destructive">{error}</p>}
+      <Button type="submit" className="w-full" disabled={pending}>
+        {pending ? t("submitting") : t("submit")}
       </Button>
     </form>
   );

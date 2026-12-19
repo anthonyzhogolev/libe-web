@@ -33,8 +33,12 @@
       "email": "Email",
       "password": "Пароль",
       "submit": "Зарегистрироваться",
+      "submitting": "Регистрация…",
       "haveAccount": "Уже есть аккаунт?",
       "loginLink": "Войти"
+    },
+    "errors": {
+      "generic": "Что-то пошло не так. Попробуйте ещё раз."
     }
   },
   "localeSwitcher": {
