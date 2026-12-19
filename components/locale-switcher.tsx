@@ -21,6 +21,7 @@ export function LocaleSwitcher() {
           key={item}
           variant={item === locale ? "secondary" : "ghost"}
           size="sm"
+          nativeButton={false}
           render={
             <Link href={pathname} locale={item}>
               {item.toUpperCase()}

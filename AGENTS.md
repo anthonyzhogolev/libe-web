@@ -24,12 +24,15 @@
 - `app/[locale]/` — роуты App Router под сегментом локали (`layout.tsx`, `page.tsx`, `(auth)/`); новая страница = директория с `page.tsx` внутри `app/[locale]/`
 - `i18n/` — конфигурация next-intl: `routing.ts` (локали), `request.ts` (загрузка сообщений), `navigation.ts` (типизированные `Link`/`useRouter`/`usePathname`)
 - `messages/` — словари переводов `ru.json` и `en.json` (ключи типизированы через `global.d.ts`)
-- `middleware.ts` — middleware next-intl (определение локали, редирект на префикс `/ru`, `/en`)
+- `proxy.ts` — proxy next-intl (определение локали, редирект на префикс `/ru`, `/en`); в Next.js 16 переименованный middleware
 - `components/ui/` — компоненты shadcn/ui (генерируются CLI, не править руками — перегенерировать через `npx shadcn@latest add <name> -o`)
 - `lib/utils.ts` — реэкспорт `cn`; общие хелперы
 - `openapi/openapi.json` — OpenAPI-спека бекенда `libe-api` (источник для генерации типов)
 - `lib/api/schema.ts` — сгенерированные из спеки типы (`openapi-typescript`), не редактировать вручную
 - `lib/api/types.ts` — алиасы DTO поверх `schema.ts` (`RegisterDto`, `LoginDto` и т.д.); дополнять при появлении новых схем в спеке
+- `lib/api/config.ts` — `API_URL` бекенда (env `API_URL`, фолбэк `http://localhost:3001`), имя auth-cookie (`AUTH_COOKIE`)
+- `lib/api/error.ts` — `extractApiErrorMessage`: извлечение `message` из тела ошибки NestJS
+- `app/api/` — route handlers-прокси к бекенду (`auth/register`, `auth/login`); при успехе ставят httpOnly cookie с accessToken, клиенту токен не возвращают
 - Алиас импортов: `@/*` → корень проекта (например, `@/components/Button`)
 - `.agents/skills/` — project-level скиллы: `next-best-practices`, `nextjs-app-router-patterns`, `typescript-advanced-types`
 
