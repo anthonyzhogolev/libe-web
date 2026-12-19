@@ -1,17 +1,54 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useRouter } from "@/i18n/navigation";
+import { extractApiErrorMessage } from "@/lib/api/error";
+import type { LoginDto } from "@/lib/api/types";
 
 export function LoginForm() {
   const t = useTranslations("auth.login");
+  const tErrors = useTranslations("auth.errors");
+  const router = useRouter();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>): void {
+  async function handleSubmit(
+    event: FormEvent<HTMLFormElement>,
+  ): Promise<void> {
     event.preventDefault();
-    // TODO: вызов POST /auth/login
+    setError(null);
+    setPending(true);
+
+    const formData = new FormData(event.currentTarget);
+    const body: LoginDto = {
+      email: String(formData.get("email")),
+      password: String(formData.get("password")),
+    };
+
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+
+      if (!response.ok) {
+        const data: unknown = await response.json().catch(() => null);
+        setError(extractApiErrorMessage(data) ?? tErrors("generic"));
+        return;
+      }
+
+      router.push("/");
+      router.refresh();
+    } catch {
+      setError(tErrors("generic"));
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -41,8 +78,9 @@ export function LoginForm() {
           required
         />
       </div>
-      <Button type="submit" className="w-full">
-        {t("submit")}
+      {error && <p className="text-sm text-destructive">{error}</p>}
+      <Button type="submit" className="w-full" disabled={pending}>
+        {pending ? t("submitting") : t("submit")}
       </Button>
     </form>
   );

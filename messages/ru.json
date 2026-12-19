@@ -22,6 +22,7 @@
       "email": "Email",
       "password": "Пароль",
       "submit": "Войти",
+      "submitting": "Вход…",
       "noAccount": "Нет аккаунта?",
       "registerLink": "Регистрация"
     },

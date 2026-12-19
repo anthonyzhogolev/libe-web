@@ -22,6 +22,7 @@
       "email": "Email",
       "password": "Password",
       "submit": "Sign in",
+      "submitting": "Signing in…",
       "noAccount": "No account?",
       "registerLink": "Sign up"
     },
