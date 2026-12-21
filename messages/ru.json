@@ -44,5 +44,13 @@
   },
   "localeSwitcher": {
     "label": "Язык"
+  },
+  "diary": {
+    "title": "Дневник",
+    "newEntry": "Новая запись",
+    "emptyList": "Записей пока нет",
+    "untitled": "Без названия",
+    "emptyStateTitle": "Запись не выбрана",
+    "emptyStateDescription": "Выберите запись из списка слева или создайте новую"
   }
 }

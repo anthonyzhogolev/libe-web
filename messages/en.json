@@ -44,5 +44,13 @@
   },
   "localeSwitcher": {
     "label": "Language"
+  },
+  "diary": {
+    "title": "Diary",
+    "newEntry": "New entry",
+    "emptyList": "No entries yet",
+    "untitled": "Untitled",
+    "emptyStateTitle": "No entry selected",
+    "emptyStateDescription": "Select an entry from the list on the left or create a new one"
   }
 }
