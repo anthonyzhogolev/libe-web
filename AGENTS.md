@@ -26,6 +26,7 @@
 - `messages/` — словари переводов `ru.json` и `en.json` (ключи типизированы через `global.d.ts`)
 - `proxy.ts` — proxy next-intl (определение локали, редирект на префикс `/ru`, `/en`); в Next.js 16 переименованный middleware
 - `components/ui/` — компоненты shadcn/ui (генерируются CLI, не править руками — перегенерировать через `npx shadcn@latest add <name> -o`)
+- `hooks/` — кастомные React-хуки (`use-register-submit.ts`, `use-login-submit.ts` — логика сабмита форм регистрации и входа)
 - `lib/utils.ts` — реэкспорт `cn`; общие хелперы
 - `openapi/openapi.json` — OpenAPI-спека бекенда `libe-api` (источник для генерации типов)
 - `lib/api/schema.ts` — сгенерированные из спеки типы (`openapi-typescript`), не редактировать вручную
